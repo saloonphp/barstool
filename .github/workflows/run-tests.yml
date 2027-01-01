@@ -13,9 +13,13 @@ jobs:
       fail-fast: true
       matrix:
         os: [ubuntu-latest]
-        php: [8.5, 8.4, 8.3]
+        php: [8.6, 8.5, 8.4, 8.3]
         laravel: ['12.*', '13.*']
         stability: [prefer-stable]
+        # Pest 5 is needed on PHP 8.6, and it can't be installed alongside Laravel 12.
+        exclude:
+          - php: 8.6
+            laravel: 12.*
         include:
           - laravel: 12.*
             carbon: ^3.8.4
